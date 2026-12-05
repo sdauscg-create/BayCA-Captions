@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite this caption annotation dataset and the original source datasets."
-title: "CapVLA Captions: Qwen3-VL Caption Annotations for GID, Potsdam and Vaihingen"
+title: "BayCA Captions: Qwen3-VL Caption Annotations for GID, Potsdam and Vaihingen"
 type: dataset
 authors:
   - name: "sdauscg-create"
 version: "1.0.0"
 license: CC-BY-4.0
-url: "https://github.com/sdauscg-create/CapVLA-Captions"
+url: "https://github.com/sdauscg-create/BayCA-Captions"

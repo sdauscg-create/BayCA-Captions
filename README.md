@@ -1,4 +1,4 @@
-# CapVLA Captions
+# BayCA Captions
 
 32,304 machine-generated English captions paired by original image path with GID (10,477), Potsdam (19,573), and Vaihingen (2,254) 512 x 512 image crops.
 
