@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "records": 32304,
+  "unique_image_ids": 32304,
+  "csv_rows": 32304,
+  "txt_files": 32304,
+  "datasets": {
+    "gid": 10477,
+    "potsdam": 19573,
+    "vaihingen": 2254
+  },
+  "raw_txt_index_csv_exact_text_match": true,
+  "all_three_repeat_probes_passed": true,
+  "visual_pairs_reviewed": 60,
+  "batch_sizes": {
+    "8": 14912,
+    "5": 5,
+    "64": 17216,
+    "40": 40,
+    "3": 3,
+    "4": 4,
+    "46": 46,
+    "19": 19,
+    "35": 35,
+    "24": 24
+  },
+  "finish_reasons": {
+    "eos": 32304
+  },
+  "word_count_exceptions": 172,
+  "per_image_or_caption_sha256": false,
+  "source_recoveries": 1,
+  "generated_by": "Qwen/Qwen3-VL-8B-Instruct",
+  "dtype": "bfloat16",
+  "quantization": null,
+  "review_scope": "Image-record association, dataset-specific prompt ontology, and preservation of source channel order; not an exhaustive caption factuality evaluation.",
+  "audited_utc": "2026-12-03T09:53:45.034868+00:00"
+}

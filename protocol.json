@@ -1,0 +1,46 @@
+{
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "dtype": "bfloat16",
+  "quantization": null,
+  "generation": {
+    "seed": 2026,
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 192,
+    "repetition_penalty": 1.0
+  },
+  "prompts": {
+    "gid": "Question: Generate a detailed remote-sensing caption for land-cover semantic segmentation.\n\nThis is a satellite image. Describe it using only the following target classes when visible: built-up, farmland, forest, meadow, and water.\n\nWrite one natural paragraph that covers visible target classes, spatial layout, boundary or possible confusion among adjacent target classes, and texture or scale cues when visible.\n\nDo not write headings such as \"Visible classes\", \"Spatial layout\", \"Boundary and confusion\", or \"Texture and scale\". Do not mention categories outside the target classes.\nWrite 45 to 65 words in complete sentences. End with a complete sentence.\nAnswer:",
+    "potsdam": "Question: Generate a detailed remote-sensing caption for land-cover semantic segmentation.\n\nThis is an overhead aerial image. Describe it using only the following target classes when visible: impervious surface, building, low vegetation, tree, and car.\n\nWrite one natural paragraph that covers visible target classes, spatial layout, boundary or possible confusion among adjacent target classes, and texture or scale cues when visible.\n\nDo not write headings such as \"Visible classes\", \"Spatial layout\", \"Boundary and confusion\", or \"Texture and scale\". Do not mention categories outside the target classes.\nWrite 45 to 65 words in complete sentences. End with a complete sentence.\nAnswer:",
+    "vaihingen": "Question: Generate a detailed remote-sensing caption for land-cover semantic segmentation.\n\nThis is an overhead aerial image in near-infrared, red and green (IRRG) false color; vegetation may appear red. Interpret the visible land cover rather than naming colors as classes. Describe it using only the following target classes when visible: impervious surface, building, low vegetation, tree, and car.\n\nWrite one natural paragraph that covers visible target classes, spatial layout, boundary or possible confusion among adjacent target classes, and texture or scale cues when visible.\n\nDo not write headings such as \"Visible classes\", \"Spatial layout\", \"Boundary and confusion\", or \"Texture and scale\". Do not mention categories outside the target classes.\nWrite 45 to 65 words in complete sentences. End with a complete sentence.\nAnswer:"
+  },
+  "default_batch_size": 8,
+  "chunk_images": 512,
+  "identity_policy": "dataset + original relative path + byte size; no per-image SHA256",
+  "raw_cleanup": "special token removal and leading/trailing whitespace only",
+  "classes": {
+    "gid": [
+      "built-up",
+      "farmland",
+      "forest",
+      "meadow",
+      "water"
+    ],
+    "potsdam": [
+      "impervious surface",
+      "building",
+      "low vegetation",
+      "tree",
+      "car"
+    ],
+    "vaihingen": [
+      "impervious surface",
+      "building",
+      "low vegetation",
+      "tree",
+      "car"
+    ]
+  },
+  "protocol_id": "c727a0e2ab15e91954b2b0597431734e84d140890914da723248831bc3931220"
+}
