@@ -1,41 +1,48 @@
 # BayCA Captions
 
-32,304 machine-generated English captions paired by original image path with GID (10,477), Potsdam (19,573), and Vaihingen (2,254) 512 x 512 image crops.
-
-## Splits
-| Dataset | Train | Validation | Test |
-|---|---:|---:|---:|
-| GID | 8672 | 1805 | 0 |
-| Potsdam | 10051 | 2116 | 7406 |
-| Vaihingen | 1811 | 227 | 216 |
+32,304 machine-generated English caption annotations for GID (10,477), Potsdam (19,573), and Vaihingen (2,254).
 
 ## Files and matching
-Each dataset JSONL contains one record per image. `id` is dataset plus original relative path; `image` is relative to that dataset root. Preserve split directories when matching files. Captions are complete original model outputs after special-token removal and trimming. `protocol.json` records exact prompts, model revision and generation settings.
 
-## Generation and limitations
-Qwen3-VL-8B-Instruct revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b; BF16, greedy decoding, seed 2026, maximum 192 new tokens. Batch size changed from 8 to 64 after throughput testing. Vaihingen retains original IRRG channel order. Captions were generated on 2026-12-03.
+Download `caption_annotations.zip`, or use `gid.jsonl`, `potsdam.jsonl`, and `vaihingen.jsonl` directly. Only caption annotations and matching metadata are included.
 
-These are synthetic descriptions, not human-verified ground truth. All 32,304 records are nonempty and ended normally. 172 captions fall outside the requested 45-65 words and are retained with flags. Sixty image-caption pairs were spot-checked for association, prompt and channel handling; this does not establish factual accuracy of every description. Caption hallucinations and out-of-ontology mentions remain possible. No downstream segmentation improvement is claimed by this release.
+Each caption describes a 512 x 512 region of a source scene, rather than the entire original tile. To locate that region in the official dataset, use these fields:
 
-One damaged GID PNG (train/images/GF2_PMS1__L1A0000647768-MSS1_label_y2048_x1024.png) was reconstructed from overlapping neighboring crops of the same scene. Independent horizontal and vertical reconstructions matched pixel-for-pixel. Its original filename remains the pairing key.
+| Field | Meaning |
+|---|---|
+| `source_scene` | Original scene/tile identifier |
+| `source_image_basename` | Expected official source-image filename (see naming notes below) |
+| `source_bands` | RGB for GID/Potsdam; original IRRG order for Vaihingen |
+| `crop_box_xyxy` | Pixel box [left, top, right, bottom], zero-based, right/bottom exclusive |
+| `caption` | English description of this region |
+| `id`, `image`, `split` | Provenance keys from our prepared crops; these are not official original-image paths or official splits |
 
-## Original imagery and attribution
-This release contains caption annotations and image identifiers only. Original images and segmentation labels are not distributed. Researchers must obtain source imagery under the original providers' terms and reproduce the corresponding crops. The crop identifiers encode source scene and crop coordinates. Matching requires the corresponding prepared 512 x 512 crops; arbitrary alternative splits are not interchangeable.
+Coordinates use the upper-left origin: x increases rightward and y downward. Match the original scene first, then extract the listed box without resizing or reordering channels. Border crops may extend past the original tile and contain black padding. Do not assign a regional caption to the whole source scene.
 
-- GID: https://x-ytong.github.io/project/GID.html
-- Potsdam: https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx
-- Vaihingen: https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-vaihingen.aspx
-- Caption model: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
+Source filename conventions: GID uses its GF2 scene identifier with the preparation-only `_label_y..._x...` or `_y..._x...` suffix removed; Potsdam uses `top_potsdam_<tile>_RGB.tif`; Vaihingen uses `top_mosaic_09cm_area<area>.tif`. Archive folder names, capitalization and extensions may differ; match by scene identifier when necessary.
 
-Please cite the original datasets and model as well as this annotation release. The caption annotations and documentation are released under CC BY 4.0 to the extent of the maintainer's rights. This license does not cover source images, labels, model weights, or third-party material. Maintainer: sdauscg-create. See CITATION.cff for a dataset citation.
+The source-scene names and pixel boxes were parsed and checked for all 32,304 prepared filenames. The official full-resolution originals are not stored in this release workspace, so source-to-crop pixel equality has not been independently verified. The explicit mapping makes that distinction visible instead of presenting prepared paths as original paths.
 
-## Quick start
+## Original datasets
+
+Obtain the source imagery directly from the providers under their terms:
+
+- [GID](https://x-ytong.github.io/project/GID.html)
+- [Potsdam](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx)
+- [Vaihingen](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-vaihingen.aspx)
+
+## Usage
+
 ```python
 import json
-from pathlib import Path
-root = Path("/path/to/GIDDataset")
-for line in open("gid.jsonl", encoding="utf-8"):
-    item = json.loads(line)
-    image_path = root / item["image"]
-    caption = item["caption"]
+from PIL import Image
+
+item = json.loads(open("potsdam.jsonl", encoding="utf-8").readline())
+source = Image.open("/path/to/originals/" + item["source_image_basename"])
+region = source.crop(tuple(item["crop_box_xyxy"]))
+caption = item["caption"]
 ```
+
+## Citation and license
+
+See `CITATION.cff` for the dataset citation. Please also cite the original datasets and [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct). Caption annotations and documentation are available under CC BY 4.0 to the extent of the maintainer's rights; source imagery, labels and model weights retain their respective terms. Maintainer: sdauscg-create.
